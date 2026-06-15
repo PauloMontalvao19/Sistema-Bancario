@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="App/icons8-dots-loading-48-icon.png">
+  <link rel="stylesheet" href="Styles.css">
+  <title>Banco MB</title>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="App/icons8-bank-cards-48.png" alt="Banco MB" class="brand-icon">
+      <div>
+        <h1>Banco MB</h1>
+        <p>Conta Pessoal BRL</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-button" type="button" onclick="scrollToSection('deposit-section')">Depositar</button>
+      <button class="action-button" type="button" onclick="scrollToSection('transfer-section')">Pix</button>
+      <button class="action-button" type="button" onclick="scrollToSection('balance-section')">Movimentar</button>
+      <button class="action-button" type="button" onclick="scrollToSection('cards-section')">Mais</button>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <section class="panel" id="balance-section">
+      <h2>Gerenciar Conta</h2>
+
+      <form id="create-account-form" class="form-card">
+        <h3>Criar conta</h3>
+        <div class="field-row">
+          <label for="create-account-number">Número</label>
+          <input id="create-account-number" type="text" placeholder="123456" required>
+        </div>
+        <div class="field-row">
+          <label for="create-account-holder">Titular</label>
+          <input id="create-account-holder" type="text" placeholder="Nome" required>
+        </div>
+        <button class="button" type="submit">Criar conta</button>
+      </form>
+
+      <form id="check-balance-form" class="form-card">
+        <h3>Consultar saldo</h3>
+        <div class="field-row">
+          <label for="balance-account-number">Número da conta</label>
+          <input id="balance-account-number" type="text" placeholder="123456" required>
+        </div>
+        <button class="button" type="submit">Ver saldo</button>
+      </form>
+    </section>
+
+    <section class="panel" id="deposit-section">
+      <h2>Transações</h2>
+
+      <form id="deposit-form" class="form-card">
+        <h3>Depósito</h3>
+        <div class="field-row">
+          <label for="deposit-account-number">Conta</label>
+          <input id="deposit-account-number" type="text" placeholder="123456" required>
+        </div>
+        <div class="field-row">
+          <label for="deposit-amount">Valor (R$)</label>
+          <input id="deposit-amount" type="number" step="0.01" min="0.01" placeholder="100.00" required>
+        </div>
+        <button class="button" type="submit">Depositar</button>
+      </form>
+
+      <form id="withdraw-form" class="form-card">
+        <h3>Saque</h3>
+        <div class="field-row">
+          <label for="withdraw-account-number">Conta</label>
+          <input id="withdraw-account-number" type="text" placeholder="123456" required>
+        </div>
+        <div class="field-row">
+          <label for="withdraw-amount">Valor (R$)</label>
+          <input id="withdraw-amount" type="number" step="0.01" min="0.01" placeholder="50.00" required>
+        </div>
+        <button class="button" type="submit">Sacar</button>
+      </form>
+
+      <form id="transfer-form" class="form-card">
+        <h3>Transferência</h3>
+        <div class="field-row">
+          <label for="transfer-from">Origem</label>
+          <input id="transfer-from" type="text" placeholder="123456" required>
+        </div>
+        <div class="field-row">
+          <label for="transfer-to">Destino</label>
+          <input id="transfer-to" type="text" placeholder="654321" required>
+        </div>
+        <div class="field-row">
+          <label for="transfer-amount">Valor (R$)</label>
+          <input id="transfer-amount" type="number" step="0.01" min="0.01" placeholder="25.00" required>
+        </div>
+        <button class="button" type="submit">Transferir</button>
+      </form>
+    </section>
+
+    <section class="panel" id="accounts-section">
+      <h2>Contas cadastradas</h2>
+      <div id="account-list" class="account-list">Carregando contas...</div>
+    </section>
+
+    <section class="panel cards-panel" id="cards-section">
+      <h2>Cartões</h2>
+      <div class="card-row">
+        <div class="card-item">
+          <img src="Home/icons8-magnetic-card-50.png" alt="Crédito" class="icon-small">
+          <span>Crédito</span>
+        </div>
+        <div class="card-item">
+          <img src="Home/icons8-magnetic-card-50 (1).png" alt="Débito" class="icon-small">
+          <span>Débito</span>
+        </div>
+      </div>
+      <button class="button" type="button" onclick="showMessage('Função de solicitação de cartão em desenvolvimento.', 'info')">Solicitar cartão</button>
+    </section>
+  </main>
+
+  <section class="feedback-panel">
+    <div id="message-box" class="message message-info">Use os formulários para criar contas e movimentar o saldo.</div>
+  </section>
+
+  <section class="info-panel">
+    <h3>O que são investimentos?</h3>
+    <p>Investimentos são aplicações financeiras que visam o crescimento do capital ao longo do tempo. Eles podem ser feitos em diversos tipos de ativos, como ações, títulos públicos, fundos de investimento, imóveis, entre outros.</p>
+  </section>
+
+  <script src="App.js" defer></script>
+</body>
+</html>
